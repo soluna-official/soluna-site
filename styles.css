@@ -1,10 +1,8 @@
 /* ============================================================
    Soluna — 공통 스타일
-   토큰 계보: 오늘수업(oneulclass) 랜딩에서 가져온 것 = Pretendard 스택,
-   gray 스케일(#1F2024 / #71727A / #E5E7EB), 본문 760px 폭, 12px 라운드,
-   굵기 상한 600. 바꾼 것 = primary 블루(#3B82F6) → 솔루나 마크 색
-   (잉크 #0b1322 + 태양 #f5b840), 차가운 배경 → 따뜻한 종이톤,
-   카드/그라디언트 제거 + 행간 확대로 정보 밀도 낮춤.
+   흰 바탕 · 잉크 글자 · 글자체 하나(Pretendard, 굵기 상한 600).
+   색은 솔루나 마크(잉크 #0b1322 + 태양 #f5b840)와
+   제품마다 하나씩(오늘수업 파랑, 담아팜 딥틸)만 쓴다.
    ============================================================ */
 
 :root {
@@ -20,14 +18,12 @@
   --line: #e5e7eb;
   --line-soft: #eeeff1;
 
-  --paper: #fbfaf8;        /* 따뜻한 종이톤 (오늘수업 #f8fafc의 대응) */
+  --paper: #ffffff;
   --surface: #ffffff;
 
   --radius: 12px;
   --measure: 40rem;        /* 본문 가독 폭 (640px) */
-  --page: 60rem;           /* 960px — 라벨 레일 + 본문을 담는 그리드 폭 */
-  --rail: 9rem;            /* 좌측 섹션 라벨 레일 */
-  --gutter: 3rem;          /* 레일과 본문 사이 */
+  --page: 70rem;           /* 1120px */
 
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -160,58 +156,20 @@ a:hover {
   padding: 0 1.5rem 4rem;
 }
 
-/* ── 섹션 = 2단 에디토리얼 (라벨 레일 + 본문) ───────────── */
-
-.section {
-  display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 0 var(--gutter);
-  padding-block: 3.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.section:first-of-type {
-  border-top: none;
-}
-
-.section > .eyebrow {
-  grid-column: 1;
-}
-
-.section__body {
-  grid-column: 2;
-}
-
-.section__body > :last-child {
-  margin-bottom: 0;
-}
-
-/* 섹션 머리 라벨 — 조용한 위계 표시 */
-.eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  /* 0.06em — 라틴 라벨엔 충분하고 한글 라벨이 늘어져 보이지 않는 선 */
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 0.4rem 0 0.85rem;  /* 본문 첫 줄과 시각적으로 맞춤 */
-}
-
 /* ── 상단 네비게이션 (스크롤 시 고정) ─────────────────── */
 
 .nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--moon) 12%, transparent);
+  background: #fff;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .nav__inner {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 0.7rem 1.5rem;
+  padding: 0.85rem 1.5rem;
   display: flex;
   align-items: center;
   gap: 1.75rem;
@@ -220,40 +178,41 @@ a:hover {
 .nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .nav__brand .mark {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
 }
 
-.nav__brand .wordmark {
-  font-size: 1.125rem;
+.wordmark {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1;
 }
 
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-left: 0.5rem;
+  gap: 1.75rem;
+  margin-left: auto;
 }
 
 .nav__links a {
-  color: color-mix(in srgb, var(--moon) 72%, transparent);
+  color: var(--text);
   text-decoration: none;
   font-size: 0.9375rem;
+  padding-block: 0.4rem;
 }
 
 .nav__links a:hover {
-  color: #fff;
-}
-
-.nav__cta {
-  margin-left: auto;
+  color: var(--ink);
 }
 
 /* ── 버튼 ───────────────────────────────────────────────── */
@@ -278,26 +237,14 @@ a:hover {
   }
 }
 
-/* 주 버튼 — 마크의 태양색 */
+/* 주 버튼 */
 .btn--primary {
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--sun) 82%, #fff);
-}
-
-/* 어두운 배경 위의 보조 버튼 */
-.btn--ghost {
-  background: transparent;
-  color: var(--moon);
-  border-color: color-mix(in srgb, var(--moon) 32%, transparent);
-}
-
-.btn--ghost:hover {
-  border-color: var(--moon);
-  color: #fff;
+  background: color-mix(in srgb, var(--ink) 84%, #fff);
 }
 
 /* 밝은 배경 위의 작은 버튼 (제품 카드용) */
@@ -324,127 +271,175 @@ a:hover {
   border-radius: 7px;
 }
 
-/* 히어로 버튼 묶음 */
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  padding-left: calc(88px + 1.5rem);
-}
+/* ── 첫 화면 ────────────────────────────────────────────── */
 
-.work__cta {
-  margin-top: 0.9rem;
-}
-
-/* ── 브랜드 밴드 (전면 잉크 배경) ──────────────────────── */
-
-.band {
-  background: var(--ink);
-  color: var(--moon);
-  /* 마크 뒤에 아주 옅은 태양 잔광 — 정적, 애니메이션 없음 */
-  background-image: radial-gradient(
-    38rem 22rem at 12% 40%,
-    color-mix(in srgb, var(--sun) 13%, transparent),
-    transparent 70%
-  );
-}
-
-.band__inner {
+.hero {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 4rem;
+  padding: 5.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: center;
+  gap: 3rem;
 }
 
-.lockup {
+.hero h1 {
+  font-size: clamp(2.125rem, 5vw, 3.375rem);
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.hero p {
+  margin: 1.4rem 0 2.1rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.hero .mark {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* ── 제품 ───────────────────────────────────────────────── */
+
+.products {
+  max-width: 77rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.product {
+  border-radius: 24px;
+  padding: 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.product > * {
+  min-width: 0;
+}
+
+.product--class { background: #eef4ff; }
+.product--pharm { background: #e3f1ef; }
+
+.product h2 {
+  margin: 0;
+  font-size: 1.0625rem;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.55rem;
 }
 
-.band .mark {
-  width: 88px;
-  height: 88px;
-  flex-shrink: 0;
-}
+.product--class h2 { color: #1d4ed8; }
+.product--pharm h2 { color: #0b4f4d; }
 
-.wordmark {
-  margin: 0;
-  font-size: 3.25rem;
+.product .lead {
+  margin: 0.7rem 0 0.9rem;
+  font-size: clamp(1.5rem, 2.8vw, 1.9375rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
-  color: #fff;
-  line-height: 1;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  color: var(--ink);
 }
 
-.band .tagline {
-  margin: 1.5rem 0 0;
-  padding-left: calc(88px + 1.5rem); /* 워드마크 왼쪽 라인에 맞춤 */
-  color: color-mix(in srgb, var(--moon) 62%, transparent);
-  font-size: 1.0625rem;
+.product .actions {
+  margin: 1.6rem 0 0;
 }
 
-.band :focus-visible {
-  outline-color: var(--sun);
-}
-
-/* 서브페이지 본문 시작 여백 */
-.doc {
-  padding-top: 3rem;
-}
-
-/* ── 만드는 것 ──────────────────────────────────────────── */
-
-.works {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-width: var(--measure);
-}
-
-.work {
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.work:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.work__name {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--text-strong);
-  letter-spacing: -0.02em;
-}
-
-.work__desc {
-  margin: 0.35rem 0 0;
-  color: var(--text);
-}
-
-.work__meta {
-  display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+.product .note {
+  margin: 1.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 .badge {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--line);
+  padding: 0.12rem 0.6rem;
   border-radius: 999px;
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  vertical-align: 0.15em;
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* 담아팜 화면 예시 — 도매상 상호는 쓰지 않는다 */
+.ph {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 4.4rem;
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.6rem 1.1rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.ph b { font-weight: 600; color: var(--text-strong); }
+.ph .r { text-align: right; }
+.ph .add { background: #0b4f4d; color: #fff; border-radius: 7px; text-align: center; padding: 0.25rem 0; font-size: 0.8125rem; font-weight: 600; }
+.ph--head { font-size: 0.8125rem; color: var(--text-muted); border-top: 0; padding-block: 0.7rem 0.35rem; }
+.ph--off { color: #8a9391; }
+.ph--off b { color: inherit; }
+.ph--sum { background: #0b4f4d; color: #fff; border: 0; grid-template-columns: minmax(0, 1fr) auto; padding-block: 0.9rem; }
+.ph--sum b { color: #fff; font-size: 1.0625rem; }
+
+/* ── 회사 · 문의 ────────────────────────────────────────── */
+
+.story,
+.contact {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: 1.5rem 3.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.contact {
+  padding-bottom: 6rem;
+}
+
+.story h2,
+.contact h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 1.9375rem);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.contact .mail {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.375rem, 3.4vw, 1.9375rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+/* 서브페이지 본문 */
+.doc {
+  padding-block: 3.5rem 4rem;
+}
+
+.doc h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
 }
 
 /* ── 제품 화면 예시 (오늘수업 수업관리 시간표) ──────────
@@ -453,12 +448,11 @@ a:hover {
    ------------------------------------------------------------------ */
 
 .shot {
-  margin: 1.25rem 0 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin: 0;
+  border-radius: 16px;
   background: var(--surface);
   overflow: hidden;
-  max-width: var(--measure);
+  box-shadow: 0 1px 2px rgb(11 19 34 / 6%), 0 18px 40px -18px rgb(11 19 34 / 22%);
 }
 
 .shot__bar {
@@ -467,7 +461,6 @@ a:hover {
   gap: 0.5rem;
   padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--line);
-  background: #fcfcfd;
 }
 
 .shot__title {
@@ -608,8 +601,8 @@ a:hover {
 .c-full   .slot__time, .c-full .slot__count { color: #9ca3af; }
 
 .shot__note {
-  margin: 0.6rem 0 0;
-  font-size: 0.75rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -618,12 +611,11 @@ a:hover {
 .colophon {
   /* 본문 섹션과 같은 2단 그리드에 맞춘다 */
   display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr);
-  gap: 0 var(--gutter);
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: 0 3.5rem;
   margin-top: 0;
   padding-top: 3.25rem;
   border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.75;
   color: var(--text-muted);
@@ -688,7 +680,6 @@ a:hover {
 
 .todo__label {
   display: block;
-  font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -736,7 +727,6 @@ tr:last-child td {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-muted);
   max-width: var(--measure);
@@ -758,46 +748,81 @@ code {
 
 /* ── 반응형 ─────────────────────────────────────────────── */
 
-/* 좁은 화면: 2단 레일을 단일 칼럼으로 접는다 */
-@media (max-width: 52rem) {
-  .section,
-  .colophon {
+/* 좁은 화면: 2단을 단일 칼럼으로 접는다 */
+@media (max-width: 60rem) {
+  .product {
     grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding: 2.5rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .colophon,
+  .story,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colophon {
     gap: 0;
   }
 
-  .section > .eyebrow,
-  .section__body,
   .colophon h2,
   .colophon__body {
     grid-column: 1;
   }
 
-  .band .tagline,
-  .hero-actions {
-    padding-left: 0;
+  .story,
+  .contact {
+    padding-top: 4rem;
+  }
+
+  .contact {
+    padding-bottom: 4rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 1.5rem;
+    padding-block: 3.5rem;
   }
 }
 
-/* 좁은 화면: 네비 링크를 아래로 접고 브랜드·CTA를 한 줄에 */
-@media (max-width: 34rem) {
+@media (max-width: 38rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .hero .mark {
+    width: 6.5rem;
+    order: -1;
+  }
+
+  .products {
+    padding: 0 0.75rem;
+  }
+
+  .product {
+    padding: 1.75rem 1.25rem;
+    border-radius: 18px;
+  }
+
+  .ph {
+    padding-inline: 0.8rem;
+    gap: 0 0.5rem;
+    font-size: 0.8125rem;
+  }
+
   .nav__inner {
-    flex-wrap: wrap;
-    gap: 0.6rem 1rem;
-    padding: 0.6rem 1.25rem;
+    gap: 0.75rem;
+    padding: 0.7rem 1.25rem;
   }
 
   .nav__links {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-top: 0.15rem;
-  }
-
-  .nav__links a {
-    font-size: 0.875rem;
+    gap: 1rem;
   }
 }
 
@@ -810,27 +835,9 @@ code {
     padding: 0 1.25rem 3rem;
   }
 
-  .band__inner {
-    padding: 3rem 1.25rem 2.75rem;
-  }
-
-  .lockup {
-    gap: 1rem;
-  }
-
   h1 {
     font-size: 1.4375rem;
   }
-
-  .wordmark {
-    font-size: 2.125rem;
-  }
-
-  .band .mark {
-    width: 60px;
-    height: 60px;
-  }
-
 
   .doc {
     padding-top: 2.25rem;

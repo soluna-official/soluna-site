@@ -26,11 +26,11 @@
   <meta name="twitter:description" content="학원 운영 자동화 서비스 '오늘수업'과 약국 주문 프로그램 '담아팜'을 만듭니다." />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="theme-color" content="#0b1322" />
+  <meta name="theme-color" content="#ffffff" />
 
   <link rel="stylesheet" as="style" crossorigin
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="/styles.css?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -47,80 +47,53 @@
         <span class="wordmark">Soluna</span>
       </a>
       <div class="nav__links">
-        <a href="#about">소개</a>
         <a href="#works">제품</a>
+        <a href="#about">회사</a>
         <a href="#contact">문의</a>
       </div>
-      <a class="btn btn--primary nav__cta" href="https://oneulclass.com" rel="noopener">오늘수업 ↗</a>
     </div>
   </nav>
 
-  <header class="band">
-    <div class="band__inner">
-      <div class="lockup">
-        <!-- 이 사이트에서 유일하게 '기억에 남는' 요소. 해(sol)와 달(luna)이 겹친 일식. -->
-        <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="솔루나 심볼 — 해와 달">
+  <main id="main">
+    <header class="hero">
+      <div>
+        <h1>학원과 약국의<br />일을 덜어 드립니다</h1>
+        <p>솔루나는 매일 손으로 하던 일을 대신하는 소프트웨어를 만듭니다.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#works">제품 보기</a>
+          <a class="btn btn--outline" href="mailto:hello@soluna.so">문의하기</a>
+        </div>
+      </div>
+      <!-- 해(sol)와 달(luna)이 겹친 일식 -->
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
           <circle cx="256" cy="256" r="256" fill="#0b1322" />
           <circle cx="256" cy="256" r="150" fill="#f5b840" />
           <path d="M256 106 A150 150 0 0 1 256 406 Z" fill="#e8edf6" />
           <circle cx="338" cy="256" r="102" fill="#0b1322" />
         </svg>
-        <h1 class="wordmark">Soluna</h1>
-      </div>
-      <p class="tagline">학원과 약국의 일을 덜어 주는 소프트웨어를 만듭니다</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="https://oneulclass.com" rel="noopener">오늘수업 보기</a>
-        <a class="btn btn--ghost" href="mailto:hello@soluna.so">문의하기</a>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="page">
-    <main id="main">
-      <section class="section" id="about" aria-labelledby="about-h">
-        <h2 class="eyebrow" id="about-h">소개</h2>
-        <div class="section__body">
-        <p>
-          솔루나는 2025년 10월 경기도 안산에서 시작했습니다.
-          학원 운영을 자동화하는 <strong>오늘수업</strong>을 만들고 운영하고 있습니다.
-          약국의 의약품 주문을 돕는 <strong>담아팜</strong>도 만들고 있습니다.
-        </p>
-        <p>
-          오늘수업은 제가 다니던 축구학원에서 시작했습니다.
-          원장님은 매주 수강생들에게 카톡으로 수업을 안내하고,
-          결석 연락을 일일이 받고, 보강 날짜를 조율하고,
-          남은 횟수를 수기로 세고 있었습니다.
-          수업을 준비할 시간에 그 일을 하고 계셨습니다.
-        </p>
-        <p>
-          그 일들을 카카오톡 알림톡으로 옮겼습니다.
-          수강생과 학부모는 앱 설치나 로그인 없이 카톡으로 받은 링크에서
-          출석 여부를 답하고 보강을 신청합니다.
-          그 결과가 학원 관리자 화면의 출석부·수강권·정산으로 그대로 이어집니다.
-        </p>
-        <p>
-          쓰고 계신 원장님께 직접 듣고 고칩니다.
-          불편하다고 하신 것이 다음 주에 반영되는 경우가 많습니다.
-          대신 큰 기능은 천천히 갑니다.
-        </p>
+    <div class="products" id="works">
+      <section class="product product--class" id="oneulclass" aria-labelledby="oc-h">
+        <div>
+          <h2 id="oc-h">오늘수업</h2>
+          <p class="lead">출석, 보강, 수강권을<br />한곳에서</p>
+          <p>
+            취미 학원을 위한 통합 관리 서비스입니다.
+            카카오톡 알림톡으로 수업 안내와 출결 확인을 자동화하고,
+            결석이 생기면 보강과 빈자리 배정까지 이어서 처리합니다.
+          </p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://oneulclass.com" rel="noopener">오늘수업 바로 가기</a>
+          </div>
+          <p class="note">
+            휴대폰 앱:
+            <a href="https://apps.apple.com/kr/app/id6822626240" rel="noopener">App Store</a> ·
+            <a href="https://play.google.com/store/apps/details?id=com.soluna.oneulclass" rel="noopener">Google Play</a>
+          </p>
         </div>
-      </section>
-
-      <section class="section" id="works" aria-labelledby="works-h">
-        <h2 class="eyebrow" id="works-h">만드는 것</h2>
-        <div class="section__body">
-        <ul class="works">
-          <li class="work">
-            <span class="work__name">오늘수업</span>
-            <p class="work__desc">
-              취미 학원을 위한 출석·보강·수강권 통합 관리 서비스.
-              카카오톡 알림톡으로 수업 안내와 출결 확인을 자동화하고,
-              결석이 생기면 보강과 빈자리 배정까지 이어서 처리합니다.
-            </p>
-            <span class="work__meta">
-              운영 중 · <a href="https://oneulclass.com" rel="noopener">oneulclass.com</a>
-            </span>
-            <figure class="shot">
+        <div>
+          <figure class="shot">
               <figcaption class="shot__bar">
                 <span class="shot__title">수업관리</span>
                 <span class="shot__sub">주간 시간표 · 진행 중 3개 반</span>
@@ -182,58 +155,80 @@
                 </div>
               </div>
             </figure>
-            <p class="shot__note">
-              학원 관리자 화면의 주간 시간표입니다. 정원이 찬 타임은 회색으로 잠기고,
-              한 자리만 남으면 표시가 붙습니다. 화면은 데모 데이터입니다.
-            </p>
-            <p class="work__cta">
-              <a class="btn btn--sm btn--outline" href="https://oneulclass.com" rel="noopener">서비스 보러가기 →</a>
-            </p>
-          </li>
-          <li class="work">
-            <span class="work__name">오늘수업 모바일 앱<span class="badge">준비 중</span></span>
-            <p class="work__desc">
-              학원 운영자를 위한 iOS·Android 앱을 준비하고 있습니다.
-              출시 후 이 페이지와 <a href="/support">지원 페이지</a>에 안내를 올립니다.
-            </p>
-            <span class="work__meta">App Store · Google Play 출시 준비 중</span>
-          </li>
-          <li class="work" id="damapharm">
-            <span class="work__name">담아팜<span class="badge">시험 중</span></span>
-            <p class="work__desc">
-              약국 주문, 검색해서 담고 끝.
-              거래하는 의약품 도매상 여러 곳의 재고와 가격을 한 번에 검색하고,
-              주문까지 한 화면에서 하는 약국용 크롬 확장 프로그램입니다.
-              도매상 아이디와 비밀번호는 약국 PC에만 저장하고 솔루나 서버로 보내지 않습니다.
-            </p>
-            <span class="work__meta">
-              <a href="mailto:hello@soluna.so">hello@soluna.so</a> · <a href="/damapharm-privacy">담아팜 개인정보처리방침</a>
-            </span>
-          </li>
-        </ul>
+          <p class="shot__note">학원 관리자 화면의 주간 시간표. 예시 데이터입니다.</p>
         </div>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-h">
-        <h2 class="eyebrow" id="contact-h">연락처</h2>
-        <div class="section__body">
-        <p class="contact-line">
-          <a href="mailto:hello@soluna.so">hello@soluna.so</a>
+      <section class="product product--pharm" id="damapharm" aria-labelledby="dp-h">
+        <div>
+          <h2 id="dp-h">담아팜 <span class="badge">시험 중</span></h2>
+          <p class="lead">약국 주문,<br />검색해서 담고 끝</p>
+          <p>
+            거래하는 의약품 도매상 여러 곳의 재고와 가격을 한 번에 검색하고,
+            주문까지 한 화면에서 하는 약국용 크롬 확장 프로그램입니다.
+          </p>
+          <p>도매상 아이디와 비밀번호는 약국 PC에만 저장하고 솔루나 서버로 보내지 않습니다.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="mailto:hello@soluna.so">담아팜 문의하기</a>
+          </div>
+          <p class="note"><a href="/damapharm-privacy">담아팜 개인정보처리방침</a></p>
+        </div>
+        <div>
+          <figure class="shot" role="img" aria-label="담아팜 검색 화면 예시. 도매상 네 곳의 재고와 가격이 한 표에 나오고, 아래에 주문할 금액이 보입니다.">
+            <figcaption class="shot__bar">
+              <span class="shot__title">예시정 500mg</span>
+              <span class="shot__sub">100정</span>
+            </figcaption>
+            <div aria-hidden="true">
+              <div class="ph ph--head"><span>도매상</span><span class="r">재고</span><span class="r">가격</span><span></span></div>
+              <div class="ph"><b>A약품</b><span class="r">120통</span><span class="r">12,400원</span><span class="add">담기</span></div>
+              <div class="ph"><b>B약품</b><span class="r">36통</span><span class="r">12,400원</span><span class="add">담기</span></div>
+              <div class="ph"><b>C약품</b><span class="r">8통</span><span class="r">12,900원</span><span class="add">담기</span></div>
+              <div class="ph ph--off"><b>D약품</b><span class="r">품절</span><span class="r">12,400원</span><span></span></div>
+              <div class="ph ph--sum"><span>오늘 주문서 · 2곳 5품목</span><b>386,000원</b></div>
+            </div>
+          </figure>
+          <p class="shot__note">담아팜 화면을 간단히 나타낸 그림. 예시 데이터입니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="story" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">쓰는 분께<br />직접 듣고 고칩니다</h2>
+      <div>
+        <p>솔루나는 2025년 10월 경기도 안산에서 시작했습니다.</p>
+        <p>
+          오늘수업은 제가 다니던 축구학원에서 시작했습니다.
+          원장님은 매주 카톡으로 수업을 안내하고, 결석 연락을 일일이 받고,
+          보강 날짜를 조율하고, 남은 횟수를 수기로 세고 있었습니다.
+          수업을 준비할 시간에 그 일을 하고 계셨습니다.
         </p>
-        <p class="small">
+        <p>
+          그 일들을 카카오톡 알림톡으로 옮겼습니다.
+          수강생과 학부모는 앱 설치나 로그인 없이 링크에서 출석 여부를 답하고 보강을 신청합니다.
+          그 결과가 출석부·수강권·정산으로 그대로 이어집니다.
+        </p>
+        <p>
+          불편하다고 하신 것이 다음 주에 반영되는 경우가 많습니다.
+          대신 큰 기능은 천천히 갑니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">문의</h2>
+      <div>
+        <p class="mail"><a href="mailto:hello@soluna.so">hello@soluna.so</a></p>
+        <p>
           제휴·도입 문의, 앱 지원, 개인정보 관련 요청 모두 이 주소로 받습니다.
           영업일 기준 2일 이내에 답장드립니다.
         </p>
-        <p class="work__cta">
-          <a class="btn btn--sm btn--outline" href="mailto:hello@soluna.so">메일 보내기</a>
-        </p>
-        <p class="small">
-          <a href="/privacy">개인정보처리방침</a> · <a href="/support">앱 지원</a>
-        </p>
-        </div>
-      </section>
-    </main>
+        <p class="small"><a href="/privacy">개인정보처리방침</a> · <a href="/support">앱 지원</a></p>
+      </div>
+    </section>
+  </main>
 
+  <div class="page">
     <footer class="colophon">
       <h2>사업자 정보</h2>
       <div class="colophon__body">
