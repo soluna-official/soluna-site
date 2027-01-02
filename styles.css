@@ -662,32 +662,6 @@ a:hover {
   color: var(--text);
 }
 
-/* ── TODO 표식 — 앱 확정 후 반드시 채울 자리 ───────────── */
-
-.todo {
-  border: 1px solid color-mix(in srgb, var(--sun) 55%, var(--line));
-  border-left: 3px solid var(--sun);
-  background: color-mix(in srgb, var(--sun) 8%, var(--surface));
-  border-radius: var(--radius);
-  padding: 1rem 1.15rem;
-  margin: 0 0 1.15rem;
-  max-width: var(--measure);
-}
-
-.todo > :last-child {
-  margin-bottom: 0;
-}
-
-.todo__label {
-  display: block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8a6100;
-  margin-bottom: 0.4rem;
-}
-
 /* ── 표 ─────────────────────────────────────────────────── */
 
 .table-wrap {
