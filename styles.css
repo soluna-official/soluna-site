@@ -1,15 +1,14 @@
 /* ============================================================
    Soluna — 공통 스타일
    흰 바탕 · 잉크 글자 · 글자체 하나(Pretendard, 굵기 상한 600).
-   색은 솔루나 마크(잉크 #0b1322 + 태양 #f5b840)와
+   색은 솔루나 로고(밤보라 #24163F + 산호 #FF7A50)와
    제품마다 하나씩(오늘수업 파랑, 담아팜 딥틸)만 쓴다.
    ============================================================ */
 
 :root {
-  /* 색 — 솔루나 마크(docs/brand/soluna_mark.svg)에서 유도 */
-  --ink: #0b1322;          /* 마크 배경 = 밤 */
-  --sun: #f5b840;          /* 마크 태양 */
-  --moon: #e8edf6;         /* 마크 달빛 */
+  /* 색 — 솔루나 로고(brand/)에서 가져옴 */
+  --ink: #24163f;          /* 로고의 밤보라 */
+  --sun: #ff7a50;          /* 로고의 산호 */
 
   /* 색 — 오늘수업 gray 스케일 승계 */
   --text: #454a54;
@@ -183,18 +182,10 @@ a:hover {
   flex-shrink: 0;
 }
 
-.nav__brand .mark {
-  width: 30px;
-  height: 30px;
-}
-
-.wordmark {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  line-height: 1;
+.nav__brand .logo {
+  height: 32px;
+  width: auto;
+  display: block;
 }
 
 .nav__links {
@@ -452,7 +443,7 @@ a:hover {
   border-radius: 16px;
   background: var(--surface);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgb(11 19 34 / 6%), 0 18px 40px -18px rgb(11 19 34 / 22%);
+  box-shadow: 0 1px 2px rgb(36 22 63 / 6%), 0 18px 40px -18px rgb(36 22 63 / 22%);
 }
 
 .shot__bar {
